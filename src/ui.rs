@@ -168,7 +168,7 @@ pub fn ui_event_processor(event_id: &str, payload_raw: &str) {
 }
 
 fn text_button(label: &str, bg: &str) -> ui::Element {
-    ui::Element::new(ui::ElementType::Button, Some(label.to_string()))
+    ui::Element::new(ui::ElementType::Button, Some(label))
         .padding(10)
         .radius(8)
         .bg(bg)
@@ -184,7 +184,7 @@ fn divider() -> ui::Element {
 }
 
 fn label(text: &str) -> ui::Element {
-    ui::Element::new(ui::ElementType::P, Some(text.to_string()))
+    ui::Element::new(ui::ElementType::P, Some(text))
         .size(14)
         .text_color(C_TEXT2)
 }
@@ -211,17 +211,14 @@ fn build_root() -> ui::Element {
 
     root = root
         .child(
-            ui::Element::new(ui::ElementType::P, Some("CarCtl 手机桥".to_string()))
+            ui::Element::new(ui::ElementType::P, Some("CarCtl 手机桥"))
                 .size(28)
                 .text_color(C_TEXT),
         )
         .child(
             ui::Element::new(
                 ui::ElementType::P,
-                Some(
-                    "手机端完成长安账号短信登录，把 refreshToken / carId / PIN 推给手环，并代手环发 HTTP 请求。"
-                        .to_string(),
-                ),
+                Some("手机端完成长安账号短信登录，把 refreshToken / carId / PIN 推给手环，并代手环发 HTTP 请求。"),
             )
             .size(14)
             .text_color(C_TEXT2),
@@ -229,7 +226,7 @@ fn build_root() -> ui::Element {
 
     if !notice.is_empty() {
         root = root.child(
-            ui::Element::new(ui::ElementType::P, Some(notice))
+            ui::Element::new(ui::ElementType::P, Some(&notice))
                 .size(14)
                 .text_color(C_ACCENT),
         );
@@ -246,7 +243,7 @@ fn build_root() -> ui::Element {
         .child(
             ui::Element::new(
                 ui::ElementType::P,
-                Some(format!("已连接 {devices} 台设备 · 监听 {}", cfg.package)),
+                Some(&format!("已连接 {devices} 台设备 · 监听 {}", cfg.package)),
             )
             .size(14)
             .text_color(C_TEXT2)
@@ -257,7 +254,7 @@ fn build_root() -> ui::Element {
 
     let pkg_input = ui::Element::new(ui::ElementType::Input, None)
         .prop("placeholder", "手环快应用包名")
-        .prop("value", pending_pkg)
+        .prop("value", &pending_pkg)
         .flex_grow(1.0)
         .padding(10)
         .text_color(C_TEXT)
@@ -276,14 +273,14 @@ fn build_root() -> ui::Element {
     // 登录
     root = root.child(divider());
     root = root.child(
-        ui::Element::new(ui::ElementType::P, Some("长安账号（短信验证码登录）".to_string()))
+        ui::Element::new(ui::ElementType::P, Some("长安账号（短信验证码登录）"))
             .size(16)
             .text_color(C_TEXT),
     );
 
     let phone_input = ui::Element::new(ui::ElementType::Input, None)
         .prop("placeholder", "手机号")
-        .prop("value", cfg.phone.clone())
+        .prop("value", cfg.phone.as_str())
         .flex_grow(1.0)
         .padding(10)
         .text_color(C_TEXT)
@@ -301,7 +298,7 @@ fn build_root() -> ui::Element {
 
     let code_input = ui::Element::new(ui::ElementType::Input, None)
         .prop("placeholder", "短信验证码")
-        .prop("value", pending_code)
+        .prop("value", &pending_code)
         .flex_grow(1.0)
         .padding(10)
         .text_color(C_TEXT)
@@ -336,7 +333,7 @@ fn build_root() -> ui::Element {
         "未登录：填手机号 → 发送验证码 → 填短信码 → 登录".to_string()
     };
     root = root.child(
-        ui::Element::new(ui::ElementType::P, Some(status_text))
+        ui::Element::new(ui::ElementType::P, Some(&status_text))
             .size(14)
             .text_color(if cfg.refresh.is_empty() { C_TEXT2 } else { C_OK }),
     );
@@ -346,7 +343,7 @@ fn build_root() -> ui::Element {
     root = root.child(label("控车 PIN（4-8 位数字，手环控车时要用）"));
     let pin_input = ui::Element::new(ui::ElementType::Input, None)
         .prop("placeholder", "控车 PIN")
-        .prop("value", pending_pin)
+        .prop("value", &pending_pin)
         .flex_grow(1.0)
         .padding(10)
         .text_color(C_TEXT)
@@ -367,7 +364,7 @@ fn build_root() -> ui::Element {
     root = root.child(
         ui::Element::new(
             ui::ElementType::P,
-            Some("手环打开 CarCtl 握手后会自动收到凭据，也可以点下面手动推一次。".to_string()),
+            Some("手环打开 CarCtl 握手后会自动收到凭据，也可以点下面手动推一次。"),
         )
         .size(13)
         .text_color(C_TEXT2),

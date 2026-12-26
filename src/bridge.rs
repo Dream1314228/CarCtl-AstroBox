@@ -1,3 +1,5 @@
+use std::future::IntoFuture;
+
 use base64::Engine;
 use serde_json::{Map, Value};
 
