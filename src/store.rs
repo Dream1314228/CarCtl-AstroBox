@@ -79,7 +79,7 @@ impl Runtime {
 static STATE: OnceLock<Mutex<Runtime>> = OnceLock::new();
 
 pub fn init() {
-    let _ = state();
+    drop(state());
 }
 
 fn state() -> MutexGuard<'static, Runtime> {
