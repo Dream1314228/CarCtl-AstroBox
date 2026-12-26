@@ -1,0 +1,20 @@
+[package]
+name = "carctl-astrobox-bridge"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wit-bindgen = { version = "0.47.0", features = ["async", "async-spawn"] }
+waki = "0.5.1"
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+base64 = "0.22"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

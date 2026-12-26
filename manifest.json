@@ -1,0 +1,17 @@
+{
+    "name": "CarCtl 手机桥",
+    "icon": "icon.png",
+    "version": "0.1.0",
+    "description": "为 CarCtl 手环提供手机端短信登录、凭据推送与 SimpleFetch 网络代理。",
+    "author": "dream",
+    "website": "https://github.com/Dream1314228/CarCtl-AstroBox",
+    "entry": "carctl_bridge.wasm",
+    "wasi_version": 2,
+    "api_level": 3,
+    "permissions": [
+        "interconnect",
+        "register_interconnect_recv",
+        "device"
+    ],
+    "additional_files": []
+}
